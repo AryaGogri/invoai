@@ -1,0 +1,6 @@
+{
+  "name": "InvoAI",
+  "description": "AI-powered Banking Document Intelligence, Invoice Verification & Insurance Claim Automation for Enterprise Banking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
