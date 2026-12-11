@@ -1,135 +1,129 @@
-# InvoAI — Autonomous Banking Document Intelligence & Compliance Platform
+# 🏦 InvoAI
 
-[![TypeScript](https://img.shields.io/badge/TypeScript-5.8-blue?logo=typescript)](https://www.typescriptlang.org/)
-[![React](https://img.shields.io/badge/React-19.0-61dafb?logo=react)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.2-646cff?logo=vite)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-4.1-38bdf8?logo=tailwind-css)](https://tailwindcss.com/)
-[![Express](https://img.shields.io/badge/Express-4.21-white?logo=express)](https://expressjs.com/)
-[![Gemini AI](https://img.shields.io/badge/Google_Gemini-3.6_Flash-orange?logo=google)](https://ai.google.dev/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-emerald.svg)](LICENSE)
+### AI-Powered Financial Document Intelligence & Compliance Automation
 
-**InvoAI** is an enterprise-grade banking document intelligence and compliance automation platform built for tier-1 financial institutions (e.g., ICICI, HDFC, SBI, Axis) and insurance underwriters. It automates invoice verification, regulatory compliance validation (RBI & IRDAI), fraud detection, and insurance claim approvals using Google Gemini multimodal AI alongside a deterministic rules fallback engine.
-
----
-
-## 🌟 Key Features
-
-### 📄 Multimodal Document Intelligence & OCR
-- **High-Fidelity Extraction:** Automatically extracts vendor/claimant details, folio numbers, invoice references, line items, and monetary totals from scanned PDFs and images.
-- **Multimodal AI with Offline Resilience:** Uses Gemini (`gemini-3.6-flash`) when configured, with seamless fallback to a local **Deterministic Banking Rules Engine** if offline or without an API key.
-
-### ⚖️ Regulatory Compliance & Anti-Fraud Engine
-- **RBI Master Directions:** Validates 15-digit GSTIN structures, vendor tax compliance, and automated duplicate hash verification.
-- **Dual-Authorization Controls:** Automatically triggers dual-level compliance approval (Finance Officer + Compliance Officer) for high-value transactions (> ₹5,00,000).
-- **IRDAI Guidelines:** Enforces mandatory itemized hospital discharge verification, doctor registration checks, and surveyor report mandates for claims > ₹30,000.
-- **Real-Time Risk Scoring:** Calculates dynamic 0–100 risk indexes with automated recommendations (`approve`, `reject`, `escalate`, `request_info`).
-
-### 👥 Role-Based Workspaces & Dashboards
-- **Executive Dashboard:** Macro-level financial KPIs, processing velocity, and compliance health.
-- **Finance Dashboard:** Vendor disbursements, payment workflows, and duplicate invoice alerts.
-- **Insurance Claims Dashboard:** Motor, health, and corporate claim adjudication with geo-tag validation.
-- **Compliance & Audit Dashboard:** Real-time regulatory audit trail and RBI inspection logs.
-- **Customer Portal:** Self-service document submission, OCR status, and tracking.
-- **Admin System Dashboard:** Real-time API latency metrics, ingress monitors, and cluster diagnostics.
-
-### 🤖 Context-Aware AI Banking Assistant
-- Floating interactive copilot powered by Gemini and embedded banking RAG knowledge.
-- Provides immediate answers to policy clauses, GST regulations, and claim status queries.
+![React](https://img.shields.io/badge/React-20232A?style=for-the-badge&logo=react)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
+![Express](https://img.shields.io/badge/Express-000000?style=for-the-badge&logo=express)
+![Gemini AI](https://img.shields.io/badge/Gemini_AI-4285F4?style=for-the-badge&logo=googlegemini&logoColor=white)
+![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green?style=for-the-badge)
 
 ---
 
-## 🏗️ Architecture & Tech Stack
+## 📖 Overview
+
+InvoAI is an AI-powered financial document intelligence prototype designed to explore automated invoice verification, document data extraction, fraud risk assessment and compliance review workflows.
+
+It combines multimodal artificial intelligence with a deterministic rules engine to demonstrate how financial document processing can become more efficient and structured.
+
+## 🎯 Project Objectives
+
+- Reduce repetitive manual document processing.
+- Extract structured information from financial documents.
+- Identify potentially suspicious transactions.
+- Support rule-based verification and approval workflows.
+- Explore practical AI applications in financial technology.
+
+## ✨ Key Features
+
+- **Intelligent Document Extraction:** Extract relevant information from invoices and scanned documents.
+- **Gemini AI Integration:** Multimodal document analysis.
+- **Risk Scoring:** Evaluate potential financial document risks.
+- **Rule-Based Verification:** Check documents against predefined validation rules.
+- **Approval Workflows:** Support document review and escalation.
+- **Fallback Engine:** Deterministic processing when AI is unavailable.
+- **Analytics Dashboard:** Present document processing and risk information.
+
+## 🛠️ Technology Stack
+
+| Category | Technologies |
+|---|---|
+| Frontend | React, TypeScript, Vite |
+| Backend | Node.js, Express |
+| Artificial Intelligence | Google Gemini API |
+| Styling | Tailwind CSS |
+| Version Control | Git, GitHub |
+
+## 🏗️ System Architecture
 
 ```mermaid
-graph TD
-    Client["React 19 SPA (Tailwind CSS v4 + Framer Motion + Recharts)"]
-    ViteServer["Vite 6 Development Server / Static Asset Middleware"]
-    ExpressServer["Express.js Backend Server (port 3000)"]
-    GeminiAPI["Google GenAI SDK (gemini-3.6-flash)"]
-    RulesEngine["High-Precision Banking Rules & Offline RAG Engine"]
-
-    Client -->|API Requests| ExpressServer
-    ExpressServer -->|Dev Middleware| ViteServer
-    ExpressServer -->|Primary| GeminiAPI
-    ExpressServer -->|Fallback| RulesEngine
+flowchart TD
+    A[Document Upload] --> B[Backend API]
+    B --> C{AI Available?}
+    C -->|Yes| D[Gemini Document Analysis]
+    C -->|No| E[Deterministic Rules Engine]
+    D --> F[Structured Document Data]
+    E --> F
+    F --> G[Validation and Risk Assessment]
+    G --> H[Review and Approval Dashboard]
 ```
 
-- **Frontend:** React 19, TypeScript, Tailwind CSS v4, Lucide React, Framer Motion, Recharts
-- **Backend:** Node.js, Express.js, TypeScript (`tsx` runtime), `@google/genai`
-- **Build System:** Vite 6, esbuild
-
----
-
-## 🚀 Quick Start
+## 🚀 Getting Started
 
 ### Prerequisites
-- [Node.js](https://nodejs.org/) (v18.0 or higher recommended)
-- `npm` (v9 or higher)
 
-### 1. Clone & Install Dependencies
+- Node.js and npm
+- Git
+- Gemini API key for AI-powered features
+
+### 1. Clone the repository
+
 ```bash
-git clone https://github.com/your-username/invoai.git
+git clone https://github.com/AryaGogri/invoai.git
 cd invoai
+```
+
+### 2. Install dependencies
+
+```bash
 npm install
 ```
 
-### 2. Configure Environment Variables (Optional)
-Copy the example environment file:
-```bash
-cp .env.example .env.local
-```
-Add your Google Gemini API key:
-```env
-GEMINI_API_KEY="your_api_key_here"
-PORT=3000
-```
-> **Note:** Providing `GEMINI_API_KEY` is optional. The platform is designed with complete offline fallback capabilities and will function fully with its built-in banking rules engine if omitted.
+### 3. Configure environment variables
 
-### 3. Run Locally (Development)
+Create a local environment file using `.env.example` and configure the required API credentials.
+
+Never commit private API keys.
+
+### 4. Run the application
+
 ```bash
 npm run dev
 ```
-Open **[http://localhost:3000](http://localhost:3000)** in your browser.
 
-### 4. Build for Production
-```bash
-npm run build
-npm start
-```
+Open the local URL displayed in the terminal.
 
----
+## 📚 Learning Outcomes
 
-## 📡 API Reference
+- Generative AI integration
+- Financial document processing
+- Full-stack software development
+- Rule-based validation
+- Risk analysis and workflow automation
 
-| Method | Endpoint | Description |
-| :--- | :--- | :--- |
-| `GET` | `/api/health` | Service health check, version, and Gemini API key availability |
-| `POST` | `/api/analyze-document` | Multimodal document extraction, risk scoring, and RBI/IRDAI validation |
-| `POST` | `/api/chat` | Context-aware banking and compliance copilot conversation |
+## 🔮 Future Enhancements
 
-#### Sample `/api/health` Response
-```json
-{
-  "status": "online",
-  "system": "InvoAI Banking Intelligence Engine",
-  "version": "2.4.0",
-  "hasApiKey": true,
-  "timestamp": "2026-10-23T14:45:00.000Z"
-}
-```
+- Advanced OCR evaluation
+- Automated document processing tests
+- Improved audit logging
+- Additional document formats
+- Cloud deployment and monitoring
 
----
+## ⚠️ Disclaimer
 
-## 📜 Available Scripts
+InvoAI is an educational software prototype. It is not a certified financial compliance system and should not be used to make real financial or regulatory decisions without independent validation and human review.
 
-- `npm run dev` — Starts the combined Express backend and Vite frontend development server.
-- `npm run build` — Generates optimized production client bundles and compiles `server.ts`.
-- `npm run start` — Runs the compiled production server (`dist/server.cjs`).
-- `npm run lint` — Validates TypeScript types across the entire project (`tsc --noEmit`).
-- `npm run preview` — Previews the production Vite bundle locally.
+## 👨‍💻 Author
+
+**Arya Gogri**
+
+B.Tech Information Technology  
+Shah & Anchor Kutchhi Engineering College, Mumbai
+
+[![GitHub](https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github)](https://github.com/AryaGogri)
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/aryagogri/)
 
 ---
 
-## 📄 License
-
-This project is licensed under the [MIT License](LICENSE).
+⭐ If you find this project interesting, consider starring the repository!
